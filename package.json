@@ -25,7 +25,7 @@
     "@sanity/image-url": "2.2.0",
     "@sanity/ui": "4.4.14",
     "@sanity/util": "6.27.0",
-    "@sanity/vercel-protection-bypass": "5.0.29",
+    "@sanity/vercel-protection-bypass": "6.0.0",
     "@sanity/vision": "6.27.0",
     "@tailwindcss/typography": "0.5.20",
     "@vercel/speed-insights": "2.1.1",
