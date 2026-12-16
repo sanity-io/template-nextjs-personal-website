@@ -28,6 +28,8 @@
     "@sanity/vercel-protection-bypass": "6.0.1",
     "@sanity/vision": "7.0.0",
     "@tailwindcss/typography": "0.5.20",
+    "@vercel/integrations": "0.1.5",
+    "@vercel/oidc": "4.0.9",
     "@vercel/speed-insights": "2.1.1",
     "classnames": "2.5.1",
     "date-fns": "4.4.0",
