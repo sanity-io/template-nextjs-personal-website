@@ -1,6 +1,7 @@
 {
   "name": "sanity-template-template-nextjs-personal-website",
   "private": true,
+  "type": "module",
   "imports": {
     "#queries/*": "./sanity/lib/queries/*"
   },
@@ -60,10 +61,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
-    "typescript": "7.1.0-beta"
-  },
-  "overrides": {
-    "typescript": "$typescript"
+    "typescript": "7.1.2"
   },
   "packageManager": "npm@12.2.3"
 }
