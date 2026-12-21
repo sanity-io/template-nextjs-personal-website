@@ -113,10 +113,10 @@ openssl rand -hex 32
 **3. Create a Blueprint stack and a deploy token.** Once, from your machine, in the project root:
 
 ```shell
-npx sanity login
-npx sanity blueprints init . --project-id <project-id> --stack-name <dataset>
-npx sanity blueprints mint-deploy-token --print
-npx sanity blueprints info
+pnpm exec sanity login
+pnpm exec sanity blueprints init . --project-id <project-id> --stack-name <dataset>
+pnpm exec sanity blueprints mint-deploy-token --print
+pnpm exec sanity blueprints info
 ```
 
 - `<project-id>` is the `NEXT_PUBLIC_SANITY_PROJECT_ID` the deployed site uses.
@@ -141,21 +141,21 @@ npx sanity blueprints info
 
 #### Check that it works
 
-- `npx sanity functions env list invalidate-sync-tags` lists `REVALIDATE_URL` and `SANITY_REVALIDATE_SECRET`.
+- `pnpm exec sanity functions env list invalidate-sync-tags` lists `REVALIDATE_URL` and `SANITY_REVALIDATE_SECRET`.
 - Open the site with the browser console open. The Sanity Live welcome message ends with "Events will be delayed until after a Sanity Function has processed them."
-- Publish a change in the Studio. The page updates on its first refresh, and `npx sanity functions logs invalidate-sync-tags` shows `Revalidated N sync tags: …`.
+- Publish a change in the Studio. The page updates on its first refresh, and `pnpm exec sanity functions logs invalidate-sync-tags` shows `Revalidated N sync tags: …`.
 
 #### Good to know
 
 - Only one sync tag invalidate Function can exist per dataset, which is why the Blueprint scopes it to `NEXT_PUBLIC_SANITY_PROJECT_ID.NEXT_PUBLIC_SANITY_DATASET`. Deploying a second one fails with "a sync tag invalidation subscription already exists".
 - The Function reads `REVALIDATE_URL` and `SANITY_REVALIDATE_SECRET` from whatever environment runs `blueprints deploy` (GitHub variables and secrets in CI, `.env.local` locally). Keep `SANITY_REVALIDATE_SECRET` identical on Vercel and GitHub; nothing else has to stay in sync.
 - `SANITY_LIVE_WAIT_FOR_FUNCTION` is read at build time, so changing it needs a redeploy. Leave it unset for local development (the Function can't reach `localhost`) and for Preview deployments unless you point `REVALIDATE_URL` at one. Draft Mode ignores it: `includeDrafts` wins and the browser refreshes on every event.
-- To deploy without GitHub Actions, add `REVALIDATE_URL` and `SANITY_REVALIDATE_SECRET` to `.env.local` and run `npx sanity blueprints deploy`.
+- To deploy without GitHub Actions, add `REVALIDATE_URL` and `SANITY_REVALIDATE_SECRET` to `.env.local` and run `pnpm exec sanity blueprints deploy`.
 - To try the Function against a local dev server without deploying anything:
 
   ```shell
   REVALIDATE_URL=http://localhost:3000/api/revalidate SANITY_REVALIDATE_SECRET=<secret> \
-    npx sanity functions test invalidate-sync-tags --data '{"syncTags": ["s1:example"]}'
+    pnpm exec sanity functions test invalidate-sync-tags --data '{"syncTags": ["s1:example"]}'
   ```
 
 ## Getting Started
@@ -171,7 +171,7 @@ Run the command in your Terminal to initialize this template on your local compu
 See the documentation if you are [having issues with the CLI](https://www.sanity.io/help/cli-errors).
 
 ```shell
-npm create sanity@latest -- --template sanity-io/template-nextjs-personal-website
+pnpm create sanity@latest --template sanity-io/template-nextjs-personal-website
 ```
 
 #### 2. Run app locally in development mode
@@ -179,7 +179,7 @@ npm create sanity@latest -- --template sanity-io/template-nextjs-personal-websit
 Navigate to the template directory using `cd <your app name>`, and start the development servers by running the following command
 
 ```shell
-npm run dev
+pnpm run dev
 ```
 
 #### 3. Open the app and sign in to the Studio

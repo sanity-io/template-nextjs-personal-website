@@ -5,7 +5,7 @@ name: Sanity Blueprints
 # variable SANITY_BLUEPRINT_STACK_ID is set. Required repository configuration:
 #   variables: SANITY_BLUEPRINT_STACK_ID, NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET,
 #              REVALIDATE_URL (https://<your-site>/api/revalidate)
-#   secrets:   SANITY_DEPLOY_TOKEN (`npx sanity blueprints mint-deploy-token --print`),
+#   secrets:   SANITY_DEPLOY_TOKEN (`pnpm exec sanity blueprints mint-deploy-token --print`),
 #              SANITY_REVALIDATE_SECRET (same value as the Next.js deployment)
 
 on:
@@ -40,11 +40,12 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: npm
-      - run: npm ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - uses: sanity-io/blueprints-actions/plan@plan-v2
         with:
           sanity-token: ${{ secrets.SANITY_DEPLOY_TOKEN }}
@@ -57,11 +58,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: npm
-      - run: npm ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - uses: sanity-io/blueprints-actions/deploy@deploy-v3
         with:
           sanity-token: ${{ secrets.SANITY_DEPLOY_TOKEN }}

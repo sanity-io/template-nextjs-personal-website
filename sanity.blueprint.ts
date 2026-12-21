@@ -17,7 +17,7 @@ if (REVALIDATE_URL) env.REVALIDATE_URL = REVALIDATE_URL
 if (SANITY_REVALIDATE_SECRET) env.SANITY_REVALIDATE_SECRET = SANITY_REVALIDATE_SECRET
 
 /**
- * Deployed with `npx sanity blueprints deploy`, see "Sanity Functions" in the README.
+ * Deployed with `pnpm exec sanity blueprints deploy`, see "Sanity Functions" in the README.
  * A dataset can only have one sync tag invalidate function, so it's scoped to the one this app reads.
  */
 export default defineBlueprint({

@@ -29,13 +29,14 @@ jobs:
       SANITY_REVALIDATE_SECRET: ci-only-revalidate-secret
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: npm
-      - run: npm ci
-      - run: npm run type-check
-      - run: npm run lint
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run type-check
+      - run: pnpm run lint
       - name: Require Sanity credentials for e2e
         run: |
           missing=
@@ -51,11 +52,11 @@ jobs:
           if [ -z "$SANITY_API_WRITE_TOKEN" ]; then
             echo "::notice::SANITY_API_WRITE_TOKEN is not set; the draft-mode Playwright test will skip."
           fi
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run build
         env:
           EXPOSE_TESTING_API: "1"
-      - run: npm run test:e2e
+      - run: pnpm run test:e2e
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
