@@ -6,7 +6,9 @@ const config: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   cacheLife: {default: sanity},
+  reactCompiler: true,
   experimental: {
+    turbopackRustReactCompiler: true,
     // Opt-in for local/CI production builds measured by `instant()`. Never set
     // EXPOSE_TESTING_API in real production.
     exposeTestingApiInProductionBuild: process.env.EXPOSE_TESTING_API === '1',
