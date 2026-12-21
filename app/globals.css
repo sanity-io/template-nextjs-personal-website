@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 /* Carries the `@tailwindcss/typography` theme, which the plugin only reads from a JS config. */
-@config '../tailwind.config.cjs';
+@config '../tailwind.config.js';
 
 /*
  * Design tokens vendored from `@sanity/demo/tailwind` (package version 2.0.0, MIT,

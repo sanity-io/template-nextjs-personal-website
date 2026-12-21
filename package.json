@@ -1,7 +1,6 @@
 {
   "name": "sanity-template-template-nextjs-personal-website",
   "private": true,
-  "type": "module",
   "imports": {
     "#queries/*": "./sanity/lib/queries/*"
   },
@@ -50,13 +49,12 @@
   "devDependencies": {
     "@next/playwright": "16.5.3",
     "@playwright/test": "1.66.1",
-    "@sanity-labs/groq-content-mapper": "^0.7.6",
+    "@sanity-labs/groq-content-mapper": "^0.8.1",
     "@sanity/blueprints": "0.41.2",
     "@sanity/preview-url-secret": "4.1.5",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
-    "babel-plugin-react-compiler": "1.0.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
