@@ -7,13 +7,13 @@
   },
   "scripts": {
     "analyze": "next experimental-analyze --serve",
-    "prebuild": "npm run stega-warn",
+    "prebuild": "pnpm run stega-warn",
     "build": "next build --turbopack && sanity manifest extract --path public/studio/static",
-    "predev": "npm run typegen && npm run stega-warn",
+    "predev": "pnpm run typegen && pnpm run stega-warn",
     "dev": "next --turbopack",
     "format": "oxfmt",
     "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint",
-    "lint:fix": "npm run format && oxlint --fix",
+    "lint:fix": "pnpm run format && oxlint --fix",
     "prepare": "next typegen",
     "start": "next start",
     "stega-warn": "echo 'This template is using stega to embed Content Source Maps, see more information here: https://www.sanity.io/docs/loaders-and-overlays#26cf681fadd4'",
@@ -52,6 +52,7 @@
     "@playwright/test": "1.66.1",
     "@sanity-labs/groq-content-mapper": "^0.7.6",
     "@sanity/blueprints": "0.41.2",
+    "@sanity/preview-url-secret": "4.1.5",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
@@ -64,5 +65,5 @@
     "tsrs": "7.1.0",
     "typescript": "7.1.2"
   },
-  "packageManager": "npm@12.2.3"
+  "packageManager": "pnpm@12.30.1"
 }
