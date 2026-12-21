@@ -21,11 +21,13 @@ jobs:
     if: ${{ github.ref_name == 'main' }}
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-      - run: npm ci --ignore-scripts --only-dev
-      - run: npm run format
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts --dev
+      - run: pnpm run format
       - run: git restore .github/workflows
       - uses: actions/create-github-app-token@v3
         id: generate-token
@@ -34,7 +36,7 @@ jobs:
           private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
       - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
-          body: I ran `npm run format` 🧑‍💻
+          body: I ran `pnpm run format` 🧑‍💻
           branch: actions/oxfmt-if-needed
           commit-message: "chore(oxfmt): 🤖 ✨"
           labels: 🤖 bot
