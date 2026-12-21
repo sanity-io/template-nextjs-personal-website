@@ -6,6 +6,8 @@ import {get} from '@sanity/util/paths'
 import {useOptimistic} from 'next-sanity/hooks'
 import {Children, isValidElement} from 'react'
 
+import type {AllSanitySchemaTypes} from '@/sanity.types'
+
 function isKeyedArray(value: unknown): value is {_key: string}[] {
   return (
     Array.isArray(value) &&
@@ -42,15 +44,18 @@ export default function OptimisticSortOrder(props: OptimisticSortOrderProps) {
   const {children, id, path} = props
   const childrenLength = Children.count(children)
 
-  const optimistic = useOptimistic<null | string[], SanityDocument>(null, (state, action) => {
-    if (action.id !== id) return state
-    const value = get(action.document, path)
-    if (!isKeyedArray(value)) {
-      console.error('No value found for path', path, 'in document', action.document)
-      return state
-    }
-    return value.map(({_key}) => _key)
-  })
+  const optimistic = useOptimistic<null | string[], SanityDocument<AllSanitySchemaTypes>>(
+    null,
+    (state, action) => {
+      if (action.id !== id) return state
+      const value = get(action.document, path)
+      if (!isKeyedArray(value)) {
+        console.error('No value found for path', path, 'in document', action.document)
+        return state
+      }
+      return value.map(({_key}) => _key)
+    },
+  )
 
   if (optimistic) {
     if (optimistic.length < childrenLength) {

@@ -25,10 +25,7 @@
 # misc
 .DS_Store
 *.pem
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-!.vscode/tsrs-lint
+.vscode
 .idea/
 *.iml
 
