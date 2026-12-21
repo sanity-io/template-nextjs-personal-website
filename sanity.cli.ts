@@ -12,7 +12,8 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET
 
 export default defineCliConfig({
   api: {projectId, dataset},
-  // `sanity schema extract` writes the schema that `sanity typegen generate` types queries against.
+  // `sanity schema extract` writes the schema that the `.groq` content mapper in tsconfig.json
+  // types query imports against.
   schemaExtraction: {
     path: './schema.json', // default
     enforceRequiredFields: false, // default

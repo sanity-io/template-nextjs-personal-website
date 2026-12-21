@@ -3,6 +3,7 @@ import {draftMode} from 'next/headers'
 import Link from 'next/link'
 import {Suspense} from 'react'
 
+import homePageQuery from '#queries/homePage.groq'
 import {AppLink} from '@/components/AppLink'
 import {CustomPortableText} from '@/components/CustomPortableText'
 import {Header} from '@/components/Header'
@@ -10,7 +11,6 @@ import ImageBox from '@/components/ImageBox'
 import {OptimisticSortOrder} from '@/components/OptimisticSortOrder'
 import {studioUrl} from '@/sanity/lib/api'
 import {getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions} from '@/sanity/lib/live'
-import {homePageQuery} from '@/sanity/lib/queries'
 import {resolveHref} from '@/sanity/lib/utils'
 
 export default async function IndexPage() {

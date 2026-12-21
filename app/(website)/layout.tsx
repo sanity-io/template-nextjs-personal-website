@@ -5,6 +5,8 @@ import {draftMode} from 'next/headers'
 import {Suspense} from 'react'
 import {Toaster} from 'sonner'
 
+import layoutMetadataQuery from '#queries/layoutMetadata.groq'
+import settingsQuery from '#queries/settings.groq'
 import {CustomPortableText} from '@/components/CustomPortableText'
 import {DraftModeProvider} from '@/components/DraftModeContext'
 import {Navbar} from '@/components/Navbar'
@@ -17,7 +19,6 @@ import {
   SanityLive,
   type DynamicFetchOptions,
 } from '@/sanity/lib/live'
-import {layoutMetadataQuery, settingsQuery} from '@/sanity/lib/queries'
 import {urlForOpenGraphImage} from '@/sanity/lib/utils'
 
 import {handleError} from './client-functions'

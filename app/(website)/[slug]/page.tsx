@@ -1,6 +1,9 @@
 import type {Metadata, ResolvingMetadata} from 'next'
 import {notFound} from 'next/navigation'
 
+import slugPageQuery from '#queries/slugPage.groq'
+import slugPageMetadataQuery from '#queries/slugPageMetadata.groq'
+import slugsByTypeQuery from '#queries/slugsByType.groq'
 import {CustomPortableText} from '@/components/CustomPortableText'
 import {Header} from '@/components/Header'
 import {
@@ -10,17 +13,11 @@ import {
   sanityFetchStaticParams,
   type DynamicFetchOptions,
 } from '@/sanity/lib/live'
-import {
-  slugPageMetadataQuery,
-  slugPageQuery,
-  slugsByTypeQuery,
-  type SlugsByTypeQueryParams,
-} from '@/sanity/lib/queries'
 
 export async function generateStaticParams() {
   const {data} = await sanityFetchStaticParams({
     query: slugsByTypeQuery,
-    params: {type: 'page'} satisfies SlugsByTypeQueryParams,
+    params: {type: 'page'},
   })
   return data
 }
