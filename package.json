@@ -12,13 +12,13 @@
     "predev": "npm run typegen && npm run stega-warn",
     "dev": "next --turbopack",
     "format": "oxfmt",
-    "lint": "oxlint",
+    "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint",
     "lint:fix": "npm run format && oxlint --fix",
     "prepare": "next typegen",
     "start": "next start",
     "stega-warn": "echo 'This template is using stega to embed Content Source Maps, see more information here: https://www.sanity.io/docs/loaders-and-overlays#26cf681fadd4'",
     "test:e2e": "playwright test",
-    "type-check": "node node_modules/typescript/lib/tsc.js --noEmit --runExternalCode",
+    "type-check": "tsrs --noEmit --runExternalCode",
     "typegen": "sanity schema extract --force && sanity typegen generate"
   },
   "dependencies": {
@@ -58,9 +58,10 @@
     "babel-plugin-react-compiler": "1.0.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
+    "tsrs": "7.1.0",
     "typescript": "7.1.2"
   },
   "packageManager": "npm@12.2.3"

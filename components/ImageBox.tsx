@@ -6,7 +6,6 @@ import type {QueryResults} from '@/sanity/lib/queryResults'
 type ImageValue = InferImageValue<QueryResults>
 
 interface ImageBoxProps {
-  // oxlint-disable-next-line typescript/no-redundant-type-constituents -- ImageValue is inferred from `.groq` imports oxlint cannot see
   'image'?: ImageValue | null
   'alt'?: string | null
   'size'?: string

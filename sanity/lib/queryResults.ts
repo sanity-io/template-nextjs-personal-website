@@ -11,9 +11,6 @@ import type {QueryResponse as SlugsByTypeQueryResponse} from '#queries/slugsByTy
  * Every `.groq` result. `SanityQueries` stays empty because typegen only sees `defineQuery`,
  * so image and portable text props are inferred from these imports instead.
  */
-// oxlint's type checker does not load the `.groq` content mapper, so each import is an error type here.
-// `npm run type-check` is what types this union.
-// oxlint-disable typescript/no-redundant-type-constituents
 export type QueryResults =
   | HomePageQueryResponse
   | LayoutMetadataQueryResponse
@@ -23,4 +20,3 @@ export type QueryResults =
   | SlugPageQueryResponse
   | SlugPageMetadataQueryResponse
   | SlugsByTypeQueryResponse
-// oxlint-enable typescript/no-redundant-type-constituents

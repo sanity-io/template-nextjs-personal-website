@@ -7,7 +7,6 @@ export interface TimelineMilestone {
   _key: string
   title?: string | null
   description?: string | null
-  // oxlint-disable-next-line typescript/no-redundant-type-constituents -- inferred from `.groq` imports oxlint cannot see
   image?: InferImageValue<QueryResults> | null
   tags?: Array<string | null> | null
   duration?: {
