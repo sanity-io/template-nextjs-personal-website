@@ -14,7 +14,7 @@
     "start": "next start",
     "stega-warn": "echo 'This template is using stega to embed Content Source Maps, see more information here: https://www.sanity.io/docs/loaders-and-overlays#26cf681fadd4'",
     "test:e2e": "playwright test",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsrs --noEmit",
     "typegen": "sanity schema extract --force && sanity typegen generate"
   },
   "dependencies": {
@@ -51,13 +51,13 @@
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
-    "babel-plugin-react-compiler": "1.0.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
     "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
-    "typescript": "^7.0.2"
+    "tsrs": "7.1.0",
+    "typescript": "7.1.2"
   },
   "packageManager": "pnpm@12.30.1"
 }
