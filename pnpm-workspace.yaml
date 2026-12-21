@@ -1,2 +1,0 @@
-minimumReleaseAgeExclude:
-  - "@sanity-labs/groq-content-mapper@0.10.0"
