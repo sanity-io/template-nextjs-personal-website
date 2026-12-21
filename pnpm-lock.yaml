@@ -265,8 +265,8 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       '@sanity-labs/groq-content-mapper':
-        specifier: ^0.8.1
-        version: 0.8.1(oxfmt@0.83.0)(react@19.3.1)(supports-color@8.1.1)(typescript@7.1.2)
+        specifier: ^0.10.0
+        version: 0.10.0(oxfmt@0.83.0)(react@19.3.1)(supports-color@8.1.1)(typescript@7.1.2)
       '@sanity/blueprints':
         specifier: 0.41.2
         version: 0.41.2(@sanity/cli-build@7.7.5(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(jiti@2.7.0)(rolldown@1.5.1)(sanity@7.1.0(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react@19.3.4)(bare-buffer@3.7.4)(jiti@2.7.0)(oxfmt@0.83.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@7.1.2))(typescript@7.1.2)(use-sync-external-store@1.7.0(react@19.3.1))(xstate@5.33.5)(yaml@2.9.1))(jiti@2.7.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -2582,8 +2582,8 @@ packages:
     resolution: {integrity: sha512-DpA8D60iK0I6C2oX7IkV/UlBFnoqJcz5HDpJRSXPZCyu5BKFaoFKIzdw4QrR2R0Pkwxz2CTQEGBqbHSsjTRikA==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
-  '@sanity-labs/groq-content-mapper@0.8.1':
-    resolution: {integrity: sha512-HUB4oQGzTPWb1wEvl+BVrU9CRcCaslOuhB6B9KFenaSs4yiijgkwTjSJy+YSYEMXMfCa96sKDmhW3OLic7XXFA==}
+  '@sanity-labs/groq-content-mapper@0.10.0':
+    resolution: {integrity: sha512-iSJjtgvjTTqyPo9kVy9TZJgzhq7A5iSzLSA/K9PUeg54bkFIWjku3lz7BUTK6Jui8JBeOMJz5hggxX7w/jJWSg==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@sanity-labs/groq-wasm@1.3.1':
@@ -5624,6 +5624,10 @@ packages:
   ts-brand@0.2.0:
     resolution: {integrity: sha512-H5uo7OqMvd91D2EefFmltBP9oeNInNzWLAZUSt6coGDn8b814Eis6SnEtzyXORr9ccEb38PfzyiRVDacdkycSQ==}
 
+  ts-content-mapper@0.1.1:
+    resolution: {integrity: sha512-Lkci00riJ6+7cPxwhC6ENLTVEcT8vXb0zFeatJQ1fQInkcS0HWDyN/zE/SKWRxNHW7mev3OURfMUbUA+F3+WCA==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+
   tsconfig-paths@4.2.0:
     resolution: {integrity: sha512-NoZ4roiN7LnbKn9QqE1amc9DJfzvZXxF4xDavcOWt1BPkdx+m+0gJuPM+S0vCe7zTJMYUP0R8pO2XMr+Y8oLIg==}
     engines: {node: '>=6'}
@@ -5839,6 +5843,10 @@ packages:
         optional: true
       yaml:
         optional: true
+
+  vscode-jsonrpc@10.0.2:
+    resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
+    engines: {node: '>=14.17.0'}
 
   w3c-keyname@2.2.8:
     resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
@@ -8225,7 +8233,7 @@ snapshots:
 
   '@sanity-labs/design-tokens@0.0.2-alpha.13': {}
 
-  '@sanity-labs/groq-content-mapper@0.8.1(oxfmt@0.83.0)(react@19.3.1)(supports-color@8.1.1)(typescript@7.1.2)':
+  '@sanity-labs/groq-content-mapper@0.10.0(oxfmt@0.83.0)(react@19.3.1)(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
       '@babel/generator': 8.1.9
       '@babel/types': 8.1.8
@@ -8233,6 +8241,7 @@ snapshots:
       get-tsconfig: 4.14.8
       groq-js: 2.0.4
       picomatch: 4.0.7
+      ts-content-mapper: 0.1.1
       valibot: 1.6.0(typescript@7.1.2)
     transitivePeerDependencies:
       - oxfmt
@@ -11755,6 +11764,10 @@ snapshots:
 
   ts-brand@0.2.0: {}
 
+  ts-content-mapper@0.1.1:
+    dependencies:
+      vscode-jsonrpc: 10.0.2
+
   tsconfig-paths@4.2.0:
     dependencies:
       json5: 2.2.3
@@ -11940,6 +11953,8 @@ snapshots:
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
+
+  vscode-jsonrpc@10.0.2: {}
 
   w3c-keyname@2.2.8: {}
 

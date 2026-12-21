@@ -1,9 +1,9 @@
+import type {SanityQueries} from 'next-sanity'
 import {Image, isImageWithAsset, type InferImageValue} from 'next-sanity/image'
 
 import {dataset, projectId} from '@/sanity/lib/api'
-import type {QueryResults} from '@/sanity/lib/queryResults'
 
-type ImageValue = InferImageValue<QueryResults>
+type ImageValue = InferImageValue<SanityQueries[keyof SanityQueries]>
 
 interface ImageBoxProps {
   'image'?: ImageValue | null

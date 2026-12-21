@@ -1,12 +1,14 @@
 import type {PathSegment} from '@sanity/client/csm'
-import {PortableText, type InferStrictComponents, type InferValue} from 'next-sanity'
+import {
+  PortableText,
+  type InferStrictComponents,
+  type InferValue,
+  type SanityQueries,
+} from 'next-sanity'
 import Link from 'next/link'
 
 import ImageBox from '@/components/ImageBox'
 import {TimelineSection} from '@/components/TimelineSection'
-import type {QueryResults} from '@/sanity/lib/queryResults'
-
-type PortableTextValue = InferValue<QueryResults>
 
 export function CustomPortableText({
   id,
@@ -19,7 +21,7 @@ export function CustomPortableText({
   type: string | null
   path: PathSegment[]
   paragraphClasses?: string
-  value: PortableTextValue
+  value: InferValue<SanityQueries[keyof SanityQueries]>
 }) {
   const components = {
     block: {

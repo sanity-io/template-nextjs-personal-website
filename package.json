@@ -49,7 +49,7 @@
   "devDependencies": {
     "@next/playwright": "16.5.3",
     "@playwright/test": "1.66.1",
-    "@sanity-labs/groq-content-mapper": "^0.8.1",
+    "@sanity-labs/groq-content-mapper": "^0.10.0",
     "@sanity/blueprints": "0.41.2",
     "@sanity/preview-url-secret": "4.1.5",
     "@tailwindcss/postcss": "4.3.5",
