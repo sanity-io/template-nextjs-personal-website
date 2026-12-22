@@ -12,7 +12,7 @@
     "dev": "next --turbopack",
     "format": "oxfmt",
     "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint",
-    "lint:fix": "pnpm run format && oxlint --fix",
+    "lint:fix": "pnpm run format && TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --fix",
     "prepare": "next typegen",
     "schema:extract": "sanity schema extract --force",
     "start": "next start",
@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@next/env": "16.5.3",
+    "@sanity-labs/groq-content-mapper": "^0.10.0",
     "@sanity/client": "8.18.0",
     "@sanity/functions": "1.13.0",
     "@sanity/icons": "5.4.1",
@@ -49,7 +50,6 @@
   "devDependencies": {
     "@next/playwright": "16.5.3",
     "@playwright/test": "1.66.1",
-    "@sanity-labs/groq-content-mapper": "^0.10.0",
     "@sanity/blueprints": "0.41.2",
     "@sanity/preview-url-secret": "4.1.5",
     "@tailwindcss/postcss": "4.3.5",
