@@ -1,4 +1,7 @@
 minimumReleaseAgeExclude:
+  - '@sanity/*'
+  - '@sanity-labs/*'
+  - sanity
   - '@oxfmt/binding-android-arm-eabi@0.84.0'
   - '@oxfmt/binding-android-arm64@0.84.0'
   - '@oxfmt/binding-darwin-arm64@0.84.0'
