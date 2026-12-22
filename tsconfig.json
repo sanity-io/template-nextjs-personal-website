@@ -27,7 +27,6 @@
   "contentMappers": [
     {
       "package": "@sanity-labs/groq-content-mapper",
-      "extensions": [".groq"],
       "options": {"schema": "./schema.json", "functions": ["./sanity/lib/groq/*.groq"]}
     }
   ],
