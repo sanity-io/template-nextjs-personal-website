@@ -44,3 +44,7 @@ minimumReleaseAgeExclude:
   - oxfmt@0.84.0
   - oxlint@1.99.0
   - next-sanity
+  - framer-motion@15.0.4
+  - motion-dom@15.0.4
+  - motion-utils@15.0.4
+  - motion@15.0.4
