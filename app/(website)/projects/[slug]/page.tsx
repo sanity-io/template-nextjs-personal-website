@@ -3,6 +3,9 @@ import {createDataAttribute} from 'next-sanity'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 
+import projectSlugPageQuery from '#queries/projectSlugPage.groq'
+import projectSlugPageMetadataQuery from '#queries/projectSlugPageMetadata.groq'
+import slugsByTypeQuery from '#queries/slugsByType.groq'
 import {CustomPortableText} from '@/components/CustomPortableText'
 import {Header} from '@/components/Header'
 import ImageBox from '@/components/ImageBox'
@@ -14,18 +17,12 @@ import {
   sanityFetchStaticParams,
   type DynamicFetchOptions,
 } from '@/sanity/lib/live'
-import {
-  projectSlugPageMetadataQuery,
-  projectSlugPageQuery,
-  slugsByTypeQuery,
-  type SlugsByTypeQueryParams,
-} from '@/sanity/lib/queries'
 import {urlForOpenGraphImage} from '@/sanity/lib/utils'
 
 export async function generateStaticParams() {
   const {data} = await sanityFetchStaticParams({
     query: slugsByTypeQuery,
-    params: {type: 'project'} satisfies SlugsByTypeQueryParams,
+    params: {type: 'project'},
   })
   return data
 }

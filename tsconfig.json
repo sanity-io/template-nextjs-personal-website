@@ -24,6 +24,12 @@
       "@/*": ["./*"]
     }
   },
+  "contentMappers": [
+    {
+      "package": "@sanity-labs/groq-content-mapper",
+      "options": {"schema": "./schema.json", "functions": ["./sanity/lib/groq/*.groq"]}
+    }
+  ],
   "include": [
     "next-env.d.ts",
     "**/*.ts",
