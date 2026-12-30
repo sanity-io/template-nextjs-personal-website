@@ -3,7 +3,7 @@ import {createDataAttribute} from 'next-sanity'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 
-import projectSlugPageQuery, {type QueryResponse} from '#queries/projectSlugPage.groq'
+import projectSlugPageQuery from '#queries/projectSlugPage.groq'
 import projectSlugPageMetadataQuery from '#queries/projectSlugPageMetadata.groq'
 import slugsByTypeQuery from '#queries/slugsByType.groq'
 import {CustomPortableText} from '@/components/CustomPortableText'
@@ -18,8 +18,6 @@ import {
   type DynamicFetchOptions,
 } from '@/sanity/lib/live'
 import {urlForOpenGraphImage} from '@/sanity/lib/utils'
-
-import {ProjectDuration} from './ProjectDuration'
 
 export async function generateStaticParams() {
   const {data} = await sanityFetchStaticParams({
@@ -53,14 +51,11 @@ export default async function ProjectSlugPage({params}: PageProps<'/projects/[sl
   return <CachedProjectSlugPage slug={slug} perspective={perspective} stega={stega} />
 }
 
-/**
- * Cache leaf for the project document. The explicit return type comes straight off the `.groq`
- * module, from the same import statement as the query it describes.
- */
-async function fetchProject(
-  slug: string,
-  {perspective, stega}: DynamicFetchOptions,
-): Promise<QueryResponse> {
+async function CachedProjectSlugPage({
+  slug,
+  perspective,
+  stega,
+}: Awaited<PageProps<'/projects/[slug]'>['params']> & DynamicFetchOptions) {
   'use cache'
   const {data} = await sanityFetch({
     query: projectSlugPageQuery,
@@ -68,16 +63,6 @@ async function fetchProject(
     perspective,
     stega,
   })
-  return data
-}
-
-async function CachedProjectSlugPage({
-  slug,
-  perspective,
-  stega,
-}: Awaited<PageProps<'/projects/[slug]'>['params']> & DynamicFetchOptions) {
-  'use cache'
-  const data = await fetchProject(slug, {perspective, stega})
 
   if (!data?._id) notFound()
 
@@ -91,6 +76,9 @@ async function CachedProjectSlugPage({
       : null
 
   const {client, coverImage, description, duration, overview, site, tags, title} = data ?? {}
+
+  const startYear = duration?.start ? new Date(duration.start).getFullYear() : undefined
+  const endYear = duration?.end ? new Date(duration?.end).getFullYear() : 'Now'
 
   return (
     <div className="space-y-6" data-testid="project-content">
@@ -115,11 +103,16 @@ async function CachedProjectSlugPage({
 
         <div className="grid grid-cols-1 divide-y divide-inherit lg:grid-cols-4 lg:divide-x lg:divide-y-0">
           {/* Duration */}
-          <ProjectDuration
-            duration={duration}
-            data-sanity-start={dataAttribute?.('duration.start')}
-            data-sanity-end={dataAttribute?.('duration.end')}
-          />
+          {!!(startYear && endYear) && (
+            <div className="p-3 lg:p-4">
+              <div className="text-xs md:text-sm">Duration</div>
+              <div className="text-md md:text-lg">
+                <span data-sanity={dataAttribute?.('duration.start')}>{startYear}</span>
+                {' - '}
+                <span data-sanity={dataAttribute?.('duration.end')}>{endYear}</span>
+              </div>
+            </div>
+          )}
 
           {/* Client */}
           {client && (
