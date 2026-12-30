@@ -1,5 +1,5 @@
 import type {Metadata, ResolvingMetadata} from 'next'
-import {createDataAttribute, defineQuery} from 'next-sanity'
+import {createDataAttribute} from 'next-sanity'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 
@@ -14,7 +14,12 @@ import {
   sanityFetchStaticParams,
   type DynamicFetchOptions,
 } from '@/sanity/lib/live'
-import {imageFunctions, slugsByTypeQuery, type SlugsByTypeQueryParams} from '@/sanity/lib/queries'
+import {
+  projectSlugPageMetadataQuery,
+  projectSlugPageQuery,
+  slugsByTypeQuery,
+  type SlugsByTypeQueryParams,
+} from '@/sanity/lib/queries'
 import {urlForOpenGraphImage} from '@/sanity/lib/utils'
 
 export async function generateStaticParams() {
@@ -22,14 +27,7 @@ export async function generateStaticParams() {
     query: slugsByTypeQuery,
     params: {type: 'project'} satisfies SlugsByTypeQueryParams,
   })
-  if (data.length > 0) {
-    return data
-  }
-  // Cache Components requires `generateStaticParams` to return at least one param — an empty
-  // array fails the build (https://nextjs.org/docs/messages/empty-generate-static-params).
-  // With no project documents in the dataset yet, prerender a placeholder slug that resolves
-  // to the 404 page instead.
-  return [{slug: '__placeholder__'}]
+  return data
 }
 
 export async function generateMetadata(
@@ -37,14 +35,6 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const [{slug}, {perspective}] = await Promise.all([params, getDynamicFetchOptions()])
-  const projectSlugPageMetadataQuery = defineQuery(`
-    ${imageFunctions}
-    *[_type == "project" && slug.current == $slug][0] {
-      "coverImage": image::field(coverImage),
-      title,
-      "overview": pt::text(overview),
-    }
-  `)
   const {data} = await sanityFetchMetadata({
     query: projectSlugPageMetadataQuery,
     params: {slug},
@@ -70,22 +60,6 @@ async function CachedProjectSlugPage({
   stega,
 }: Awaited<PageProps<'/projects/[slug]'>['params']> & DynamicFetchOptions) {
   'use cache'
-  const projectSlugPageQuery = defineQuery(`
-    ${imageFunctions}
-    *[_type == "project" && slug.current == $slug][0] {
-      _id,
-      _type,
-      client,
-      "coverImage": image::field(coverImage),
-      "description": image::richText(description),
-      duration,
-      overview,
-      site,
-      "slug": slug.current,
-      tags,
-      title,
-    }
-  `)
   const {data} = await sanityFetch({
     query: projectSlugPageQuery,
     params: {slug},

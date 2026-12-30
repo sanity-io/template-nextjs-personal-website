@@ -468,128 +468,9 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint
 
-// Source: app/(website)/[slug]/page.tsx
-// Variable: slugPageMetadataQuery
-// Query: *[_type == "page" && slug.current == $slug][0] {      title,      "overview": pt::text(overview),    }
-export type SlugPageMetadataQueryResult = {
-  title: string | null
-  overview: string
-} | null
-
-// Source: app/(website)/[slug]/page.tsx
-// Variable: slugPageQuery
-// Query: fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};  fn image::richText($blocks) = $blocks[]{    ...,    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},    _type == "timeline" => {      ...,      items[]{        ...,        milestones[]{          ...,          "image": image::field(image)        }      }    }  };    *[_type == "page" && slug.current == $slug][0] {      _id,      _type,      "body": image::richText(body),      overview,      title,      "slug": slug.current,    }
-export type SlugPageQueryResult = {
-  _id: string
-  _type: 'page'
-  body: Array<
-    | {
-        children?: Array<{
-          marks?: Array<string>
-          text?: string
-          _type: 'span'
-          _key: string
-        }>
-        style?: 'normal'
-        listItem?: 'bullet' | 'number'
-        markDefs?: Array<{
-          href?: string
-          _type: 'link'
-          _key: string
-        }>
-        level?: number
-        _type: 'block'
-        _key: string
-      }
-    | {
-        asset: {
-          url: string | null
-          metadata: {
-            lqip: string | null
-            dimensions: SanityImageDimensions | null
-          } | null
-        } | null
-        media?: unknown
-        hotspot: SanityImageHotspot | null
-        crop: SanityImageCrop | null
-        caption: string | null
-        alt: string | null
-        _type: 'image'
-        _key: string
-      }
-    | {
-        _key: string
-        _type: 'timeline'
-        items: Array<{
-          title?: string
-          milestones: Array<{
-            _key: string
-            _type: 'milestone'
-            title?: string
-            description?: string
-            image: {
-              crop: SanityImageCrop | null
-              hotspot: SanityImageHotspot | null
-              asset: {
-                url: string | null
-                metadata: {
-                  lqip: string | null
-                  dimensions: SanityImageDimensions | null
-                } | null
-              } | null
-            } | null
-            tags?: Array<string>
-            duration?: Duration
-          }> | null
-          _type: 'item'
-          _key: string
-        }> | null
-      }
-  > | null
-  overview: Array<{
-    children?: Array<{
-      marks?: Array<string>
-      text?: string
-      _type: 'span'
-      _key: string
-    }>
-    style?: 'normal'
-    listItem?: never
-    markDefs?: null
-    level?: number
-    _type: 'block'
-    _key: string
-  }> | null
-  title: string | null
-  slug: string | null
-} | null
-
-// Source: app/(website)/layout.tsx
-// Variable: layoutMetadataQuery
-// Query: fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};  fn image::richText($blocks) = $blocks[]{    ...,    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},    _type == "timeline" => {      ...,      items[]{        ...,        milestones[]{          ...,          "image": image::field(image)        }      }    }  };    {    "settings": *[_type == "settings"][0]{"ogImage": image::field(ogImage)},    "home": *[_type == "home"][0]{      title,      "overview": pt::text(overview),    }  }
-export type LayoutMetadataQueryResult = {
-  settings: {
-    ogImage: {
-      crop: SanityImageCrop | null
-      hotspot: SanityImageHotspot | null
-      asset: {
-        url: string | null
-        metadata: {
-          lqip: string | null
-          dimensions: SanityImageDimensions | null
-        } | null
-      } | null
-    } | null
-  } | null
-  home: {
-    title: string | null
-    overview: string
-  } | null
-}
-
-// Source: app/(website)/page.tsx
+// Source: sanity/lib/queries.ts
 // Variable: homePageQuery
-// Query: fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};  fn image::richText($blocks) = $blocks[]{    ...,    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},    _type == "timeline" => {      ...,      items[]{        ...,        milestones[]{          ...,          "image": image::field(image)        }      }    }  };    *[_type == "home"][0]{      _id,      _type,      overview,      showcaseProjects[]{        _key,        ...@->{          _id,          _type,          "coverImage": image::field(coverImage),          overview,          "slug": slug.current,          tags,          title,        }      },      title,    }
+// Query: fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };  fn image::richText($blocks) = $blocks[] {    ...,    _type == "image" => {      _key,      _type,      alt,      caption,      crop,      hotspot,      "asset": image::asset(asset)    },    _type == "timeline" => {      ...,      items[] { ..., milestones[] { ..., "image": image::field(image) } }    }  };  *[_type == "home"][0] {    _id,    _type,    overview,    showcaseProjects[] {      _key,      ...@-> {        _id,        _type,        "coverImage": image::field(coverImage),        overview,        "slug": slug.current,        tags,        title      }    },    title  }
 export type HomePageQueryResult = {
   _id: string
   _type: 'home'
@@ -647,28 +528,32 @@ export type HomePageQueryResult = {
   title: string | null
 } | null
 
-// Source: app/(website)/projects/[slug]/page.tsx
-// Variable: projectSlugPageMetadataQuery
-// Query: fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};  fn image::richText($blocks) = $blocks[]{    ...,    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},    _type == "timeline" => {      ...,      items[]{        ...,        milestones[]{          ...,          "image": image::field(image)        }      }    }  };    *[_type == "project" && slug.current == $slug][0] {      "coverImage": image::field(coverImage),      title,      "overview": pt::text(overview),    }
-export type ProjectSlugPageMetadataQueryResult = {
-  coverImage: {
-    crop: SanityImageCrop | null
-    hotspot: SanityImageHotspot | null
-    asset: {
-      url: string | null
-      metadata: {
-        lqip: string | null
-        dimensions: SanityImageDimensions | null
+// Source: sanity/lib/queries.ts
+// Variable: layoutMetadataQuery
+// Query: fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };  fn image::richText($blocks) = $blocks[] {    ...,    _type == "image" => {      _key,      _type,      alt,      caption,      crop,      hotspot,      "asset": image::asset(asset)    },    _type == "timeline" => {      ...,      items[] { ..., milestones[] { ..., "image": image::field(image) } }    }  };  {    "settings": *[_type == "settings"][0] { "ogImage": image::field(ogImage) },    "home": *[_type == "home"][0] { title, "overview": pt::text(overview) }  }
+export type LayoutMetadataQueryResult = {
+  settings: {
+    ogImage: {
+      crop: SanityImageCrop | null
+      hotspot: SanityImageHotspot | null
+      asset: {
+        url: string | null
+        metadata: {
+          lqip: string | null
+          dimensions: SanityImageDimensions | null
+        } | null
       } | null
     } | null
   } | null
-  title: string | null
-  overview: string
-} | null
+  home: {
+    title: string | null
+    overview: string
+  } | null
+}
 
-// Source: app/(website)/projects/[slug]/page.tsx
+// Source: sanity/lib/queries.ts
 // Variable: projectSlugPageQuery
-// Query: fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};  fn image::richText($blocks) = $blocks[]{    ...,    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},    _type == "timeline" => {      ...,      items[]{        ...,        milestones[]{          ...,          "image": image::field(image)        }      }    }  };    *[_type == "project" && slug.current == $slug][0] {      _id,      _type,      client,      "coverImage": image::field(coverImage),      "description": image::richText(description),      duration,      overview,      site,      "slug": slug.current,      tags,      title,    }
+// Query: fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };  fn image::richText($blocks) = $blocks[] {    ...,    _type == "image" => {      _key,      _type,      alt,      caption,      crop,      hotspot,      "asset": image::asset(asset)    },    _type == "timeline" => {      ...,      items[] { ..., milestones[] { ..., "image": image::field(image) } }    }  };  *[_type == "project" && slug.current == $slug][0] {    _id,    _type,    client,    "coverImage": image::field(coverImage),    "description": image::richText(description),    duration,    overview,    site,    "slug": slug.current,    tags,    title  }
 export type ProjectSlugPageQueryResult = {
   _id: string
   _type: 'project'
@@ -770,8 +655,27 @@ export type ProjectSlugPageQueryResult = {
 } | null
 
 // Source: sanity/lib/queries.ts
+// Variable: projectSlugPageMetadataQuery
+// Query: fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };  fn image::richText($blocks) = $blocks[] {    ...,    _type == "image" => {      _key,      _type,      alt,      caption,      crop,      hotspot,      "asset": image::asset(asset)    },    _type == "timeline" => {      ...,      items[] { ..., milestones[] { ..., "image": image::field(image) } }    }  };  *[_type == "project" && slug.current == $slug][0] {    "coverImage": image::field(coverImage),    title,    "overview": pt::text(overview)  }
+export type ProjectSlugPageMetadataQueryResult = {
+  coverImage: {
+    crop: SanityImageCrop | null
+    hotspot: SanityImageHotspot | null
+    asset: {
+      url: string | null
+      metadata: {
+        lqip: string | null
+        dimensions: SanityImageDimensions | null
+      } | null
+    } | null
+  } | null
+  title: string | null
+  overview: string
+} | null
+
+// Source: sanity/lib/queries.ts
 // Variable: settingsQuery
-// Query: fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};  fn image::richText($blocks) = $blocks[]{    ...,    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},    _type == "timeline" => {      ...,      items[]{        ...,        milestones[]{          ...,          "image": image::field(image)        }      }    }  };  *[_type == "settings"][0]{    _id,    _type,    footer,    menuItems[]{      _key,      ...@->{        _type,        "slug": slug.current,        title      }    },    "ogImage": image::field(ogImage),  }
+// Query: fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };  fn image::richText($blocks) = $blocks[] {    ...,    _type == "image" => {      _key,      _type,      alt,      caption,      crop,      hotspot,      "asset": image::asset(asset)    },    _type == "timeline" => {      ...,      items[] { ..., milestones[] { ..., "image": image::field(image) } }    }  };  *[_type == "settings"][0] {    _id,    _type,    footer,    menuItems[] { _key, ...@-> { _type, "slug": slug.current, title } },    "ogImage": image::field(ogImage)  }
 export type SettingsQueryResult = {
   _id: string
   _type: 'settings'
@@ -827,23 +731,123 @@ export type SettingsQueryResult = {
 } | null
 
 // Source: sanity/lib/queries.ts
+// Variable: slugPageQuery
+// Query: fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };  fn image::richText($blocks) = $blocks[] {    ...,    _type == "image" => {      _key,      _type,      alt,      caption,      crop,      hotspot,      "asset": image::asset(asset)    },    _type == "timeline" => {      ...,      items[] { ..., milestones[] { ..., "image": image::field(image) } }    }  };  *[_type == "page" && slug.current == $slug][0] {    _id,    _type,    "body": image::richText(body),    overview,    title,    "slug": slug.current  }
+export type SlugPageQueryResult = {
+  _id: string
+  _type: 'page'
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs?: Array<{
+          href?: string
+          _type: 'link'
+          _key: string
+        }>
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        asset: {
+          url: string | null
+          metadata: {
+            lqip: string | null
+            dimensions: SanityImageDimensions | null
+          } | null
+        } | null
+        media?: unknown
+        hotspot: SanityImageHotspot | null
+        crop: SanityImageCrop | null
+        caption: string | null
+        alt: string | null
+        _type: 'image'
+        _key: string
+      }
+    | {
+        _key: string
+        _type: 'timeline'
+        items: Array<{
+          title?: string
+          milestones: Array<{
+            _key: string
+            _type: 'milestone'
+            title?: string
+            description?: string
+            image: {
+              crop: SanityImageCrop | null
+              hotspot: SanityImageHotspot | null
+              asset: {
+                url: string | null
+                metadata: {
+                  lqip: string | null
+                  dimensions: SanityImageDimensions | null
+                } | null
+              } | null
+            } | null
+            tags?: Array<string>
+            duration?: Duration
+          }> | null
+          _type: 'item'
+          _key: string
+        }> | null
+      }
+  > | null
+  overview: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: null
+    level?: number
+    _type: 'block'
+    _key: string
+  }> | null
+  title: string | null
+  slug: string | null
+} | null
+
+// Source: sanity/lib/queries.ts
+// Variable: slugPageMetadataQuery
+// Query: *[_type == "page" && slug.current == $slug][0] {    title,    "overview": pt::text(overview)  }
+export type SlugPageMetadataQueryResult = {
+  title: string | null
+  overview: string
+} | null
+
+// Source: sanity/lib/queries.ts
 // Variable: slugsByTypeQuery
-// Query: *[_type == $type && defined(slug.current)]{"slug": slug.current}
-export type SlugsByTypeQueryResult = Array<{
-  slug: string
-}>
+// Query: select(    defined(*[_type == $type && defined(slug.current)][0]) =>      *[_type == $type && defined(slug.current)] { "slug": slug.current },    [{ "slug": "__placeholder__" }]  )
+export type SlugsByTypeQueryResult =
+  | Array<{
+      slug: string
+    }>
+  | Array<{
+      slug: '__placeholder__'
+    }>
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n    *[_type == "page" && slug.current == $slug][0] {\n      title,\n      "overview": pt::text(overview),\n    }\n  ': SlugPageMetadataQueryResult
-    '\n    \n  fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};\n  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};\n  fn image::richText($blocks) = $blocks[]{\n    ...,\n    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},\n    _type == "timeline" => {\n      ...,\n      items[]{\n        ...,\n        milestones[]{\n          ...,\n          "image": image::field(image)\n        }\n      }\n    }\n  };\n\n    *[_type == "page" && slug.current == $slug][0] {\n      _id,\n      _type,\n      "body": image::richText(body),\n      overview,\n      title,\n      "slug": slug.current,\n    }\n  ': SlugPageQueryResult
-    '\n    \n  fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};\n  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};\n  fn image::richText($blocks) = $blocks[]{\n    ...,\n    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},\n    _type == "timeline" => {\n      ...,\n      items[]{\n        ...,\n        milestones[]{\n          ...,\n          "image": image::field(image)\n        }\n      }\n    }\n  };\n\n    {\n    "settings": *[_type == "settings"][0]{"ogImage": image::field(ogImage)},\n    "home": *[_type == "home"][0]{\n      title,\n      "overview": pt::text(overview),\n    }\n  }': LayoutMetadataQueryResult
-    '\n    \n  fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};\n  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};\n  fn image::richText($blocks) = $blocks[]{\n    ...,\n    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},\n    _type == "timeline" => {\n      ...,\n      items[]{\n        ...,\n        milestones[]{\n          ...,\n          "image": image::field(image)\n        }\n      }\n    }\n  };\n\n    *[_type == "home"][0]{\n      _id,\n      _type,\n      overview,\n      showcaseProjects[]{\n        _key,\n        ...@->{\n          _id,\n          _type,\n          "coverImage": image::field(coverImage),\n          overview,\n          "slug": slug.current,\n          tags,\n          title,\n        }\n      },\n      title,\n    }\n  ': HomePageQueryResult
-    '\n    \n  fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};\n  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};\n  fn image::richText($blocks) = $blocks[]{\n    ...,\n    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},\n    _type == "timeline" => {\n      ...,\n      items[]{\n        ...,\n        milestones[]{\n          ...,\n          "image": image::field(image)\n        }\n      }\n    }\n  };\n\n    *[_type == "project" && slug.current == $slug][0] {\n      "coverImage": image::field(coverImage),\n      title,\n      "overview": pt::text(overview),\n    }\n  ': ProjectSlugPageMetadataQueryResult
-    '\n    \n  fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};\n  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};\n  fn image::richText($blocks) = $blocks[]{\n    ...,\n    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},\n    _type == "timeline" => {\n      ...,\n      items[]{\n        ...,\n        milestones[]{\n          ...,\n          "image": image::field(image)\n        }\n      }\n    }\n  };\n\n    *[_type == "project" && slug.current == $slug][0] {\n      _id,\n      _type,\n      client,\n      "coverImage": image::field(coverImage),\n      "description": image::richText(description),\n      duration,\n      overview,\n      site,\n      "slug": slug.current,\n      tags,\n      title,\n    }\n  ': ProjectSlugPageQueryResult
-    '\n  \n  fn image::asset($asset) = $asset->{url, metadata{lqip, dimensions}};\n  fn image::field($image) = $image{crop, hotspot, "asset": image::asset(asset)};\n  fn image::richText($blocks) = $blocks[]{\n    ...,\n    _type == "image" => {_key, _type, alt, caption, crop, hotspot, "asset": image::asset(asset)},\n    _type == "timeline" => {\n      ...,\n      items[]{\n        ...,\n        milestones[]{\n          ...,\n          "image": image::field(image)\n        }\n      }\n    }\n  };\n\n  *[_type == "settings"][0]{\n    _id,\n    _type,\n    footer,\n    menuItems[]{\n      _key,\n      ...@->{\n        _type,\n        "slug": slug.current,\n        title\n      }\n    },\n    "ogImage": image::field(ogImage),\n  }\n': SettingsQueryResult
-    '\n  *[_type == $type && defined(slug.current)]{"slug": slug.current}\n': SlugsByTypeQueryResult
+    '\n  \n  fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };\n  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };\n  fn image::richText($blocks) = $blocks[] {\n    ...,\n    _type == "image" => {\n      _key,\n      _type,\n      alt,\n      caption,\n      crop,\n      hotspot,\n      "asset": image::asset(asset)\n    },\n    _type == "timeline" => {\n      ...,\n      items[] { ..., milestones[] { ..., "image": image::field(image) } }\n    }\n  };\n\n  *[_type == "home"][0] {\n    _id,\n    _type,\n    overview,\n    showcaseProjects[] {\n      _key,\n      ...@-> {\n        _id,\n        _type,\n        "coverImage": image::field(coverImage),\n        overview,\n        "slug": slug.current,\n        tags,\n        title\n      }\n    },\n    title\n  }\n': HomePageQueryResult
+    '\n  \n  fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };\n  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };\n  fn image::richText($blocks) = $blocks[] {\n    ...,\n    _type == "image" => {\n      _key,\n      _type,\n      alt,\n      caption,\n      crop,\n      hotspot,\n      "asset": image::asset(asset)\n    },\n    _type == "timeline" => {\n      ...,\n      items[] { ..., milestones[] { ..., "image": image::field(image) } }\n    }\n  };\n\n  {\n    "settings": *[_type == "settings"][0] { "ogImage": image::field(ogImage) },\n    "home": *[_type == "home"][0] { title, "overview": pt::text(overview) }\n  }\n': LayoutMetadataQueryResult
+    '\n  \n  fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };\n  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };\n  fn image::richText($blocks) = $blocks[] {\n    ...,\n    _type == "image" => {\n      _key,\n      _type,\n      alt,\n      caption,\n      crop,\n      hotspot,\n      "asset": image::asset(asset)\n    },\n    _type == "timeline" => {\n      ...,\n      items[] { ..., milestones[] { ..., "image": image::field(image) } }\n    }\n  };\n\n  *[_type == "project" && slug.current == $slug][0] {\n    _id,\n    _type,\n    client,\n    "coverImage": image::field(coverImage),\n    "description": image::richText(description),\n    duration,\n    overview,\n    site,\n    "slug": slug.current,\n    tags,\n    title\n  }\n': ProjectSlugPageQueryResult
+    '\n  \n  fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };\n  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };\n  fn image::richText($blocks) = $blocks[] {\n    ...,\n    _type == "image" => {\n      _key,\n      _type,\n      alt,\n      caption,\n      crop,\n      hotspot,\n      "asset": image::asset(asset)\n    },\n    _type == "timeline" => {\n      ...,\n      items[] { ..., milestones[] { ..., "image": image::field(image) } }\n    }\n  };\n\n  *[_type == "project" && slug.current == $slug][0] {\n    "coverImage": image::field(coverImage),\n    title,\n    "overview": pt::text(overview)\n  }\n': ProjectSlugPageMetadataQueryResult
+    '\n  \n  fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };\n  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };\n  fn image::richText($blocks) = $blocks[] {\n    ...,\n    _type == "image" => {\n      _key,\n      _type,\n      alt,\n      caption,\n      crop,\n      hotspot,\n      "asset": image::asset(asset)\n    },\n    _type == "timeline" => {\n      ...,\n      items[] { ..., milestones[] { ..., "image": image::field(image) } }\n    }\n  };\n\n  *[_type == "settings"][0] {\n    _id,\n    _type,\n    footer,\n    menuItems[] { _key, ...@-> { _type, "slug": slug.current, title } },\n    "ogImage": image::field(ogImage)\n  }\n': SettingsQueryResult
+    '\n  \n  fn image::asset($asset) = $asset-> { url, metadata { lqip, dimensions } };\n  fn image::field($image) = $image { crop, hotspot, "asset": image::asset(asset) };\n  fn image::richText($blocks) = $blocks[] {\n    ...,\n    _type == "image" => {\n      _key,\n      _type,\n      alt,\n      caption,\n      crop,\n      hotspot,\n      "asset": image::asset(asset)\n    },\n    _type == "timeline" => {\n      ...,\n      items[] { ..., milestones[] { ..., "image": image::field(image) } }\n    }\n  };\n\n  *[_type == "page" && slug.current == $slug][0] {\n    _id,\n    _type,\n    "body": image::richText(body),\n    overview,\n    title,\n    "slug": slug.current\n  }\n': SlugPageQueryResult
+    '\n  *[_type == "page" && slug.current == $slug][0] {\n    title,\n    "overview": pt::text(overview)\n  }\n': SlugPageMetadataQueryResult
+    '\n  select(\n    defined(*[_type == $type && defined(slug.current)][0]) =>\n      *[_type == $type && defined(slug.current)] { "slug": slug.current },\n    [{ "slug": "__placeholder__" }]\n  )\n': SlugsByTypeQueryResult
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

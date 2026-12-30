@@ -1,3 +1,4 @@
+shellEmulator: true
 minimumReleaseAgeExclude:
   - "@sanity/*"
   - "@sanity-labs/*"

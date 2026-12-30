@@ -8,14 +8,15 @@
     "predev": "pnpm run typegen && pnpm run stega-warn",
     "dev": "next --turbopack",
     "format": "oxfmt",
-    "lint": "oxlint",
-    "lint:fix": "pnpm run format && oxlint --fix",
+    "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint",
+    "lint:fix": "pnpm run format && TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --fix",
     "prepare": "next typegen",
+    "schema:extract": "sanity schema extract --force",
     "start": "next start",
     "stega-warn": "echo 'This template is using stega to embed Content Source Maps, see more information here: https://www.sanity.io/docs/loaders-and-overlays#26cf681fadd4'",
     "test:e2e": "playwright test",
-    "type-check": "tsrs --noEmit",
-    "typegen": "sanity schema extract --force && sanity typegen generate"
+    "type-check": "tsrs --noEmit --runExternalCode",
+    "typegen": "pnpm run schema:extract && sanity typegen generate"
   },
   "dependencies": {
     "@next/env": "16.5.3",
