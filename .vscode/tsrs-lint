@@ -1,0 +1,5 @@
+#!/bin/sh
+# oxlint cannot pass --runExternalCode to tsrs-lint; this env var is the equivalent.
+# Needed for type-aware lint to load any content mappers configured in tsconfig.json.
+export TSRS_LINT_RUN_EXTERNAL_CODE=1
+exec "$(dirname "$0")/../node_modules/.bin/tsrs-lint" "$@"
